@@ -17,19 +17,25 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: tobysmith568/actions/.github/actions/checkout-pnpm-project@main
+        uses: actions/checkout@v7
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
 
       - name: Run Prettier
-        run: pnpm exec prettier --check .
+        run: bunx prettier --check .
 
       - name: Run Prettier
-        run: pnpm exec eslint . --max-warnings 0
+        run: bunx eslint . --max-warnings 0
 
       - name: Check Licenses
-        run: pnpm exec license-cop
+        run: bunx license-cop
 
       - name: Build
-        run: pnpm run build
+        run: bun run build
 
       - name: Ensure README.md is up to date
         run: git diff --quiet
